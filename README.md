@@ -58,15 +58,19 @@ The component also exposes `RequestTo(...)`, which uses `AManaVirtualMachine` to
 
 The current native bindings are registered in `FManaRuntimeBindings`:
 
-- `set_location(handle, x, y, z, sweep, teleport)`
-- `play_montage(handle, montage_name, play_rate, section_name)`
-- `move_to_location(handle, x, y, z)` (repeats until the actor is within a threshold)
-- `move_to_actor(handle, target_handle)`
-- `look_at_location(handle, x, y, z)`
-- `look_at_actor(handle, target_handle)`
-- `set_anim_param(handle, param_name, value)`
+- `setLocation(handle, x, y, z, sweep, teleport)`
+- `playMontage(handle, montageName, playRate, sectionName)`
+- `moveToLocation(handle, x, y, z)` (repeats until the actor is within a threshold)
+- `moveToActor(handle, targetHandle)`
+- `lookAtLocation(handle, x, y, z)`
+- `lookAtActor(handle, targetHandle)`
+- `setAnimParam(handle, paramName, value)`
 
 These bindings return integer success values to the script and operate on the bound UE actors immediately.
+
+Mana-facing native function names and parameter names follow `lowerCamelCase`, consistent with the [Mana Script coding convention](https://github.com/shun126/Mana/blob/master/CodingConvention.md). Use the same naming style for custom Blueprint commands registered via `AddCommandName`; their explicitly supplied names are not automatically converted.
+
+Migration: the previous snake_case native binding names are no longer registered. Update external function declarations and call sites in existing `.mn` scripts, then recompile or reimport the Mana program assets.
 
 ## Networking Assumption (Server-authoritative)
 
