@@ -20,13 +20,13 @@ FManaRuntimeBindings::FManaRuntimeBindings(UManaRuntimeVM& InRuntimeVM)
 
 void FManaRuntimeBindings::Register(mana::VM& VM)
 {
-	VM.RegisterMemberFunction("set_location", this, &FManaRuntimeBindings::SetLocation);
-	VM.RegisterMemberFunction("play_montage", this, &FManaRuntimeBindings::PlayMontage);
-	VM.RegisterMemberFunction("move_to_location", this, &FManaRuntimeBindings::MoveToLocation);
-	VM.RegisterMemberFunction("move_to_actor", this, &FManaRuntimeBindings::MoveToActor);
-	VM.RegisterMemberFunction("look_at_location", this, &FManaRuntimeBindings::LookAtLocation);
-	VM.RegisterMemberFunction("look_at_actor", this, &FManaRuntimeBindings::LookAtActor);
-	VM.RegisterMemberFunction("set_anim_param", this, &FManaRuntimeBindings::SetAnimParam);
+	VM.RegisterMemberFunction("setLocation", this, &FManaRuntimeBindings::SetLocation);
+	VM.RegisterMemberFunction("playMontage", this, &FManaRuntimeBindings::PlayMontage);
+	VM.RegisterMemberFunction("moveToLocation", this, &FManaRuntimeBindings::MoveToLocation);
+	VM.RegisterMemberFunction("moveToActor", this, &FManaRuntimeBindings::MoveToActor);
+	VM.RegisterMemberFunction("lookAtLocation", this, &FManaRuntimeBindings::LookAtLocation);
+	VM.RegisterMemberFunction("lookAtActor", this, &FManaRuntimeBindings::LookAtActor);
+	VM.RegisterMemberFunction("setAnimParam", this, &FManaRuntimeBindings::SetAnimParam);
 }
 
 void FManaRuntimeBindings::SetLocation(const std::shared_ptr<mana::Actor>& Actor, void*) const

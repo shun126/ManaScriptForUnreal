@@ -59,13 +59,17 @@ Mana リポジトリ: https://github.com/shun126/Mana
 
 `FManaRuntimeBindings` で登録されているネイティブ API は以下の通りです:
 
-- `set_location(handle, x, y, z, sweep, teleport)`
-- `play_montage(handle, montage_name, play_rate, section_name)`
-- `move_to_location(handle, x, y, z)`（到達するまで繰り返し）
-- `move_to_actor(handle, target_handle)`
-- `look_at_location(handle, x, y, z)`
-- `look_at_actor(handle, target_handle)`
-- `set_anim_param(handle, param_name, value)`
+- `setLocation(handle, x, y, z, sweep, teleport)`
+- `playMontage(handle, montageName, playRate, sectionName)`
+- `moveToLocation(handle, x, y, z)`（到達するまで繰り返し）
+- `moveToActor(handle, targetHandle)`
+- `lookAtLocation(handle, x, y, z)`
+- `lookAtActor(handle, targetHandle)`
+- `setAnimParam(handle, paramName, value)`
+
+Mana Script に公開するネイティブ関数名と引数名は、[Mana Script のコーディング規約](https://github.com/shun126/Mana/blob/master/CodingConvention.md) に合わせて `lowerCamelCase` に統一します。`AddCommandName` で登録する独自の Blueprint コマンドにも同じ命名形式を推奨します。明示的に指定された名前は自動変換されません。
+
+移行時の注意: 旧スネークケースのネイティブ関数名は登録されなくなります。既存の `.mn` ファイルの外部関数宣言と呼び出し箇所を修正し、Mana プログラムアセットを再コンパイルまたは再インポートしてください。
 
 これらは整数の成功値を返し、バインド済み UE アクターに即時反映されます。
 
